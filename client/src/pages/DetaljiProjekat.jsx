@@ -34,13 +34,13 @@ const DetaljiProjekat = () => {
             const token = localStorage.getItem('token');
             const response = await axios.get(`${API_URL}/projekat/download/${id}`, {
                 headers: { Authorization: token },
-                responseType: 'blob'
+                responseType: 'blob' //ocekujemo binarni fajl
             });
 
-            const url = window.URL.createObjectURL(new Blob([response.data]));
+            const url = window.URL.createObjectURL(new Blob([response.data])); //pravljenje linka koje browser za razume kao fajl
             const link = document.createElement('a');
             link.href = url;
-            link.setAttribute('download', `Dokumentacija_${projekat.naziv.replace(/\s+/g, '_')}.pdf`);
+            link.setAttribute('download', `Dokumentacija_${projekat.naziv.replace(/\s+/g, '_')}.pdf`); //naziv pdf-a
             document.body.appendChild(link);
             link.click();
             link.remove();

@@ -10,7 +10,7 @@ const CreateProject = () => {
     const user = JSON.parse(localStorage.getItem('user'));
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
+        e.preventDefault(); 
         try {
             const token = localStorage.getItem('token');
             const currentID = user.studentID || user.id;

@@ -141,8 +141,8 @@ exports.downloadPDF = async (req, res) => {
         const nazivProjekta = rows[0].naziv.replace(/\s+/g, '_'); 
 
         // Podešavamo headere tako da browser prepozna da šaljemo PDF
-        res.setHeader('Content-Type', 'application/pdf');
-        res.setHeader('Content-Disposition', `attachment; filename=Dokumentacija_${nazivProjekta}.pdf`);
+        res.setHeader('Content-Type', 'application/pdf'); 
+        res.setHeader('Content-Disposition', `attachment; filename=Dokumentacija_${nazivProjekta}.pdf`); //odma preuzimanje pdf-a
         
         // Šaljemo buffer
         res.send(pdfFajl);
